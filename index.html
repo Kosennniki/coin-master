@@ -251,7 +251,7 @@ function showQuestion() {
  answered = false;
  const q = selectedQuestions[current];
  document.getElementById("progress").textContent =
-   "QUESTION " + (current+1) + " / 10";
+   "QUESTION " + (current+1) + " / 15";
  document.getElementById("question").textContent = q.q;
  document.getElementById("coin").textContent = "🪙";
  document.getElementById("feedback").textContent = "";
@@ -286,12 +286,12 @@ const q = selectedQuestions[current];
  }
  document.getElementById("next").classList.remove("hidden");
  document.getElementById("next").textContent =
-   current === 9 ? "結果を見る" : "次の問題へ";
+   current === 14 ? "結果を見る" : "次の問題へ";
 }
 
 function nextQuestion() {
  current++;
- if(current < 10) {
+ if(current < 15) {
    showQuestion();
  } else {
    showResult();
