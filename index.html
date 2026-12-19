@@ -90,7 +90,9 @@ footer {
     <p>コイン鑑定士認定試験へようこそ。</p>
     <p>全10問・4択式の試験です。</p>
     <p class="small">正確な知識を使って、世界のコインを鑑定してください。</p>
-    <button class="start" onclick="startGame()">試験を開始する</button>
+   <button class="start" onclick="startGame('beginner')">初級（15問）</button>
+<button class="start" onclick="startGame('intermediate')">中級（15問）</button>
+<button class="start" onclick="startGame('advanced')">上級（15問）</button>
   </section>
 
   <section id="game" class="panel hidden">
@@ -224,12 +226,20 @@ let correct = 0;
 let answered = false;
 let selectedQuestions = [];
 
-function startGame() {
+function startGame(level) {
  current = 0;
  correct = 0;
-selectedQuestions = [...questions]
+
+const levelQuestions = {
+  beginner: questions.slice(0, 35),
+  intermediate: questions.slice(35, 70),
+  advanced: questions.slice(70, 100)
+};
+
+selectedQuestions = [...levelQuestions[level]]
   .sort(() => Math.random() - 0.5)
-  .slice(0, 10);
+  .slice(0, 15);
+
 
   document.getElementById("home").classList.add("hidden");
  document.getElementById("result").classList.add("hidden");
