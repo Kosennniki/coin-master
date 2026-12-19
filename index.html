@@ -239,7 +239,7 @@ selectedQuestions = [...questions]
 
 function showQuestion() {
  answered = false;
- const q = questions[current];
+ const q = selectedQuestions[current];
  document.getElementById("progress").textContent =
    "QUESTION " + (current+1) + " / 10";
  document.getElementById("question").textContent = q.q;
@@ -261,7 +261,7 @@ function showQuestion() {
 function answer(index) {
  if(answered) return;
  answered = true;
- const q = questions[current];
+const q = selectedQuestions[current];
  const buttons = document.querySelectorAll(".option");
  buttons.forEach(btn => btn.disabled = true);
 
