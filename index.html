@@ -227,7 +227,11 @@ let selectedQuestions = [];
 function startGame() {
  current = 0;
  correct = 0;
- document.getElementById("home").classList.add("hidden");
+selectedQuestions = [...questions]
+  .sort(() => Math.random() - 0.5)
+  .slice(0, 10);
+
+  document.getElementById("home").classList.add("hidden");
  document.getElementById("result").classList.add("hidden");
  document.getElementById("game").classList.remove("hidden");
  showQuestion();
